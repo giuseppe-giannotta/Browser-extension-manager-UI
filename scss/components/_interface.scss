@@ -1,0 +1,122 @@
+@use '../base/variables' as *;
+
+body {
+  background-color: $blu;
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+  color: $grigio-chiarissimo;
+}
+
+main {
+  max-width: 1200px;
+  width: 100%;
+  padding: 0.75rem;
+}
+
+//navigation bar
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: $grigio-blu;
+  border-radius: 10px;
+  margin-bottom: 5rem;
+}
+
+.logo {
+  max-width: 13rem;
+  height: auto;
+}
+.sun_moon {
+  padding: 0.8rem;
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px,
+    rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px,
+    rgba(0, 0, 0, 0.09) 0px -3px 5px;
+  background-color: rgb(56, 64, 90);
+  border-radius: 10px;
+}
+.sun {
+  width: 100%;
+  height: 100%;
+}
+//extensions part
+.extensions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  @media screen and (max-width: 450px) {
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+}
+h2 {
+  color: $bianco-scuro;
+  font-size: clamp(1.8rem, 1.642rem + 0.526vw, 2.4rem);
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem;
+}
+.btn {
+  padding: 1.5rem;
+  border-radius: 54px;
+  background-color: hsl(225, 23%, 24%);
+  color: hsl(200, 60%, 99%);
+  line-height: 0;
+  cursor: pointer;
+  border: 1px solid $grigio-chiaro;
+  font-size: clamp(1.3rem, 1.221rem + 0.263vw, 1.6rem);
+}
+.btn_small {
+  font-size: 1.3rem;
+  padding: 1.3rem;
+  border: 1px solid $grigio-chiaro;
+}
+.btn:focus {
+  background-color: $rosso-400;
+  color: $grigio-scuro;
+  font-weight: 500;
+}
+
+/// card
+h3 {
+  color: $bianco;
+  margin-bottom: 0.7rem;
+}
+.extension_item {
+  background-color: $grigio-blu;
+  padding: 1.5rem;
+  border-radius: 15px;
+  border: 1px solid $grigio-chiaro;
+  max-width: 55rem;
+  width: 100%;
+  height: 19rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &_top,
+  &_bottom {
+    display: flex;
+  }
+  &_top {
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  &_bottom {
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.grid_wrapper {
+  display: grid;
+  row-gap: 1rem;
+  column-gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  justify-items: center;
+}

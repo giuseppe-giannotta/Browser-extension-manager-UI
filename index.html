@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="author" content="Giuseppe Giannotta" />
+    <meta name="copyright" content=" Frontend Mentor 2019 - 2025" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <script defer src="js/script.js"></script>
+
+    <title>Browser extension manager UI</title>
+  </head>
+  <body id="body">
+    <main>
+      <nav class="">
+        <img class="logo" src="./assets/images/logo_white.svg" alt="logo" />
+        <button class="sun_moon" onclick="change();">
+          <img id="change-image" class="sun" src="./assets/images/icon-sun.svg" alt="sun" />
+        </button>
+      </nav>
+
+      <div class="extensions">
+        <h2>Extensions List</h2>
+        <div class="buttons">
+          <button class="btn" onclick="selectAll()">All</button>
+          <button class="btn" onclick="active()">Active</button>
+          <button class="btn" onclick="notActive()">Inactive</button>
+        </div>
+      </div>
+
+      <div class="grid_wrapper">
+        <div class="extension_item">
+          <div class="extension_item_top">
+            <img src="./assets/images/logo-devlens.svg" alt="lens" />
+            <div>
+              <h3>DevLens</h3>
+              <p>Quickly inspect page layouts and visualize element boundaries.</p>
+            </div>
+          </div>
+          <div class="extension_item_bottom">
+            <button class="btn btn_small" onclick="remove(this)">Remove</button>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+        <div class="extension_item">
+          <div class="extension_item_top">
+            <img src="./assets/images/logo-style-spy.svg" alt="style-spy" />
+            <div>
+              <h3>StyleSpy</h3>
+              <p>Instantly analyze and copy CSS from any webpage element.</p>
+            </div>
+          </div>
+          <div class="extension_item_bottom">
+            <button class="btn btn_small" onclick="remove(this)">Remove</button>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+        <div class="extension_item">
+          <div class="extension_item_top">
+            <img src="./assets/images/logo-speed-boost.svg" alt="SpeedBoost" />
+            <div>
+              <h3>SpeedBoost</h3>
+              <p>Optimizes browser resource usage to accelerate page loading.</p>
+            </div>
+          </div>
+          <div class="extension_item_bottom">
+            <button class="btn btn_small" onclick="remove(this)">Remove</button>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+        <div class="extension_item">
+          <div class="extension_item_top">
+            <img src="./assets/images/logo-json-wizard.svg" alt="JSONWizard" />
+            <div>
+              <h3>JSONWizard</h3>
+              <p>Formats, validates, and prettifies JSON responses in-browser.</p>
+            </div>
+          </div>
+          <div class="extension_item_bottom">
+            <button class="btn btn_small" onclick="remove(this)">Remove</button>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+        <div class="extension_item">
+          <div class="extension_item_top">
+            <img src="./assets/images/logo-tab-master-pro.svg" alt="TabMaster" />
+            <div>
+              <h3>TabMaster</h3>
+              <p>Organizes browser tabs into groups and sessions.</p>
+            </div>
+          </div>
+          <div class="extension_item_bottom">
+            <button class="btn btn_small" onclick="remove(this)">Remove</button>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+        <div class="extension_item">
+          <div class="extension_item_top">
+            <img src="./assets/images/logo-viewport-buddy.svg" alt="ViewportBuddy" />
+            <div>
+              <h3>ViewportBuddy</h3>
+              <p>Simulates various screen resolutions directly within the browser.</p>
+            </div>
+          </div>
+          <div class="extension_item_bottom">
+            <button class="btn btn_small" onclick="remove(this)">Remove</button>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+        <div class="extension_item">
+          <div class="extension_item_top">
+            <img src="./assets/images/logo-markup-notes.svg" alt="Markup" />
+            <div>
+              <h3>Markup Notes</h3>
+              <p>
+                Enables annotation and notes directly onto webpages for collaborative debugging.
+              </p>
+            </div>
+          </div>
+          <div class="extension_item_bottom">
+            <button class="btn btn_small" onclick="remove(this)">Remove</button>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+        <div class="extension_item">
+          <div class="extension_item_top">
+            <img src="./assets/images/logo-grid-guides.svg" alt="GridGuides" />
+            <div>
+              <h3>GridGuides</h3>
+              <p>Overlay customizable grids and alignment guides on any webpage.</p>
+            </div>
+          </div>
+          <div class="extension_item_bottom">
+            <button class="btn btn_small" onclick="remove(this)">Remove</button>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+        <div class="extension_item">
+          <div class="extension_item_top">
+            <img src="./assets/images/logo-palette-picker.svg" alt="PalettePicker" />
+            <div>
+              <h3>DevLens</h3>
+              <p>Instantly extracts color palettes from any webpage.</p>
+            </div>
+          </div>
+          <div class="extension_item_bottom">
+            <button class="btn btn_small" onclick="remove(this)">Remove</button>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+        <div class="extension_item">
+          <div class="extension_item_top">
+            <img src="./assets/images/logo-link-checker.svg" alt="LinkChecker" />
+            <div>
+              <h3>LinkChecker</h3>
+              <p>LinkChecker Scans and highlights broken links on any page. .</p>
+            </div>
+          </div>
+          <div class="extension_item_bottom">
+            <button class="btn btn_small" onclick="remove(this)">Remove</button>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+        <div class="extension_item">
+          <div class="extension_item_top">
+            <img src="./assets/images/logo-dom-snapshot.svg" alt="DOM snapshot" />
+            <div>
+              <h3>DOM Snapshot</h3>
+              <p>Capture and export DOM structures quickly.</p>
+            </div>
+          </div>
+          <div class="extension_item_bottom">
+            <button class="btn btn_small" onclick="remove(this)">Remove</button>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+        <div class="extension_item">
+          <div class="extension_item_top">
+            <img src="./assets/images/logo-console-plus.svg" alt="console plus" />
+            <div>
+              <h3>ConsolePlus</h3>
+              <p>Enhanced developer console with advanced filtering and logging.</p>
+            </div>
+          </div>
+          <div class="extension_item_bottom">
+            <button class="btn btn_small" onclick="remove(this)">Remove</button>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

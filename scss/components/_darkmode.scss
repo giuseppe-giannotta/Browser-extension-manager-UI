@@ -1,0 +1,58 @@
+body.dark-mode {
+  background-color: hsl(217, 61%, 90%);
+  color: hsl(225, 23%, 24%);
+
+  & h3,
+  & h2,
+  & button {
+    color: hsl(227, 75%, 14%);
+  }
+
+  & button,
+  & nav,
+  & .extension_item {
+    background-color: hsl(200, 60%, 99%);
+  }
+  & button:hover {
+    cursor: pointer;
+  }
+  & button:focus {
+    outline: 1px solid hsl(3, 77%, 44%);
+    outline-offset: 2px;
+    background-color: hsl(200, 60%, 99%);
+    border: 1px solid transparent;
+  }
+  & button:active {
+    background-color: hsl(3, 77%, 44%);
+    outline: none;
+    color: hsl(0, 0%, 93%);
+  }
+
+  & nav .logo {
+    content: url(../../assets/images/logo.svg);
+  }
+
+  & button.sun_moon {
+    background-color: hsl(0, 0%, 93%);
+    border: none;
+    box-shadow: none;
+  }
+
+  & .switch {
+    input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+      outline: none;
+
+      &:focus + .slider {
+        outline: 1px solid hsl(3, 77%, 44%);
+        outline-offset: 1px;
+      }
+      &:active + .slider {
+        outline: none;
+      }
+    }
+  }
+}
